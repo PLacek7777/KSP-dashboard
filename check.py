@@ -22,14 +22,12 @@ async def brodcast_json(payload: dict):
     for ws in list(clients):
         try:
             await ws.send_json(payload)
-            print("Sending json")
         except Exception:
             stale.append(ws)
     for ws in stale:
         clients.discard(ws)
 
 def get_ticktele():
-    print("Getting ticktele")
     alt = round(flight.surface_altitude)
     ias = round(ship.orbit.speed)
     if not is_in_orbit(conn): ias = round(flight.true_air_speed)

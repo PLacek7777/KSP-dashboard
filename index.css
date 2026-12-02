@@ -2,15 +2,19 @@
   0% {background: #a92a2acd;}
   100% {background: #5e7fc1;}
 }
+#name {
+  margin: 3px;
+}
 body {
   font-family: system-ui, sans-serif;
   background: #050a14;
   color: #f8fafc;
   padding: 2rem;
 }
-header {
+.top {
   background: #1e293b;
   max-height: 50px;
+  width: 100%;
   display: flex;
   align-items: center;
   padding: 5px;
@@ -45,6 +49,7 @@ header {
   width: 70px;
   height: 40px;
   text-align: center;
+  vertical-align: middle;
 }
 .menu-item span {
   display: inline-block;
@@ -72,4 +77,15 @@ header {
   margin-top: 0.25rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+.goldman {
+  font-family: "Goldman", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 30px;
+}
+.goldman-bold {
+  font-family: "Goldman", sans-serif;
+  font-weight: 700;
+  font-style: normal;
 }
