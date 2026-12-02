@@ -1,5 +1,7 @@
 const telemetry = new WebSocket(`ws://${location.host}/telemetry`);
 
+const shipName = document.getElementById("name");
+
 const topmenu1 = document.getElementById("top1");
 const topmenu2 = document.getElementById("top2");
 const topmenu3 = document.getElementById("top3");
@@ -20,8 +22,18 @@ function sendEvent(name, args = []) {
   }));
 }
 
+function getInfo() {
+  if (telemetry && telemetry.readyState === WebSocket.OPEN) {
+    telemetry.send(
+      JSON.stringify({
+        contains: "getInfo",
+      })
+    );
+  }
+}
+
 const handlers = {
-  ticktele(msg) {
+  ticktele (msg) {
     altM.textContent = msg.alt;
     iasM.textContent = msg.ias;
     vsM.textContent = msg.vs;
@@ -30,8 +42,12 @@ const handlers = {
     peM.textContent = msg.pe;
   },
 
-  event(msg) {
+  event (msg) {
     return;
+  },
+
+  info (msg) {
+    shipName.textContent = msg.activeV
   }
 }
 
@@ -45,6 +61,7 @@ function btnOff (btn) {
 topmenu1.addEventListener('click', () => {
   topmenu1.classList.toggle('is-on');
   sendEvent("sas", ["true"]);
+
 })
 topmenu2.addEventListener('click', () => {
   topmenu2.classList.toggle('is-on');
@@ -76,3 +93,7 @@ telemetry.onmessage = (event) => {
   }
 
 };
+
+telemetry.onopen = () => {
+  getInfo();
+}

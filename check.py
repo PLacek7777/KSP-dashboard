@@ -49,11 +49,10 @@ def get_ticktele():
     }
 
 async def get_info():
-    print("Getting info")
     return {
     "contains": "info",
     "activeV": ship.name,
-    "vessels": conn.space_center.vessels
+    "vessels": [v.name for v in conn.space_center.vessels]
     }
 
 async def handle_event(ws, data):
