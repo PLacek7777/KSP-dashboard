@@ -31,7 +31,6 @@ async def get_info():
     return {
     "contains": "info",
     "activeV": "active vessel",
-    "activeSC": "active space center",
     "vessels": ["X-1", "X-2", "X-3"]
     }
 

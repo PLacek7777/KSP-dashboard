@@ -10,11 +10,25 @@ const iasM = document.getElementById("ias");
 const vsM = document.getElementById("vs");
 const qM = document.getElementById("q");
 
+function sendEvent(name, args = []) {
+  telemetry.send(JSON.stringify({
+    "contains": "event",
+    "event": name,
+    "args": args
+  }));
+}
+
+const handlers = {
+  ticktele(msg) {
+    
+  }
+}
+
 function btnOn (btn) {
-  btn.classList.add("is-on")
+  btn.classList.add("is-on");
 }
 function btnOff (btn) {
-  btn.classList.remove("is-on")
+  btn.classList.remove("is-on");
 }
 
 topmenu1.addEventListener('click', () => {
@@ -37,5 +51,11 @@ topmenu4.addEventListener('click', () => {
 })
 
 telemetry.onmessage = (event) => {
-
+  let msg;
+  try {
+    msg = JSON.parse(event.data);
+  } catch {
+    return;
+  }
+    
 };
