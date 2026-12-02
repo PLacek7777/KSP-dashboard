@@ -1,0 +1,75 @@
+@keyframes blink-red {
+  0% {background: #a92a2acd;}
+  100% {background: #5e7fc1;}
+}
+body {
+  font-family: system-ui, sans-serif;
+  background: #050a14;
+  color: #f8fafc;
+  padding: 2rem;
+}
+header {
+  background: #1e293b;
+  max-height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 3px;
+}
+.menu-button {
+  margin: 3px;
+  background: #5e7fc1;
+  font-size: 20px;
+  border-radius: 4px;
+  width: 70px;
+  height: 40px;
+  border-color: #1f1339;
+}
+.menu-button:hover {
+  background: #5e7fc182;
+}
+.menu-button.is-on {
+  background: #be9d54cd;
+}
+#top4 {
+  margin-left: auto;
+}
+#top4.is-on {
+  animation: blink-red 600ms infinite;
+}
+.menu-item {
+  margin: 3px;
+  background: #5e7fc1;
+  font-size: 20px;
+  border-radius: 4px;
+  width: 70px;
+  height: 40px;
+  text-align: center;
+}
+.menu-item span {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: auto;
+}
+.spacer {
+  width: 30px;
+}
+.card {
+  background: #1e293b;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  max-width: 260px;
+  margin-top: 10px;
+}
+.label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
