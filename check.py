@@ -2,8 +2,20 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+import krpc
+
+conn = krpc.connect(name="Willson", address="192.168.50.200")
+ship = conn.space_center.active_vessel
+name = ship.name
+
+frame = ship.orbit.body.reference_frame
+flight = ship.flight(frame)
 
 clients: set[WebSocket] = set()
+
+def is_in_orbit(conn: krpc.Client) -> bool:
+  vessel = conn.space_center.active_vessel
+  return vessel.situation == conn.space_center.VesselSituation.orbiting
 
 async def brodcast_json(payload: dict):
     stale = []
@@ -18,20 +30,32 @@ async def brodcast_json(payload: dict):
 
 def get_ticktele():
     print("Getting ticktele")
+    alt = round(flight.surface_altitude)
+    ias = round(ship.orbit.speed)
+    if not is_in_orbit(conn): ias = round(flight.true_air_speed)
+    vs = round(flight.vertical_speed)
+    q = round(flight.dynamic_pressure/1000)
+    ap = round(ship.orbit.apoapsis_altitude/1000)
+    pe = round(ship.orbit.periapsis_altitude/1000)
+
+    if pe < 0: pe = 0
+
     return {
         "contains": "ticktele",
-        "alt": 100,
-        "ias": 20,
-        "vs": -4,
-        "q": 500
+        "alt": alt,
+        "ias": ias,
+        "vs": vs,
+        "q": q,
+        "ap": ap,
+        "pe": pe
     }
 
 async def get_info():
     print("Getting info")
     return {
     "contains": "info",
-    "activeV": "active vessel",
-    "vessels": ["X-1", "X-2", "X-3"]
+    "activeV": ship.name,
+    "vessels": conn.space_center.vessels
     }
 
 async def handle_event(ws, data):

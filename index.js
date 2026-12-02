@@ -9,6 +9,8 @@ const altM = document.getElementById("alt");
 const iasM = document.getElementById("ias");
 const vsM = document.getElementById("vs");
 const qM = document.getElementById("q");
+const apM = document.getElementById("ap");
+const peM = document.getElementById("pe");
 
 function sendEvent(name, args = []) {
   telemetry.send(JSON.stringify({
@@ -20,7 +22,16 @@ function sendEvent(name, args = []) {
 
 const handlers = {
   ticktele(msg) {
-    
+    altM.textContent = msg.alt;
+    iasM.textContent = msg.ias;
+    vsM.textContent = msg.vs;
+    qM.textContent = msg.q;
+    apM.textContent = msg.ap;
+    peM.textContent = msg.pe;
+  },
+
+  event(msg) {
+    return;
   }
 }
 
@@ -33,10 +44,11 @@ function btnOff (btn) {
 
 topmenu1.addEventListener('click', () => {
   topmenu1.classList.toggle('is-on');
-
+  sendEvent("sas", ["true"]);
 })
 topmenu2.addEventListener('click', () => {
   topmenu2.classList.toggle('is-on');
+  sendEvent("rcs", ["true"]);
 
 })
 topmenu3.addEventListener('click', () => {
@@ -57,5 +69,10 @@ telemetry.onmessage = (event) => {
   } catch {
     return;
   }
-    
+  
+  const fn = handlers[msg.contains];
+  if (fn) {
+    fn(msg);
+  }
+
 };
