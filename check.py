@@ -10,12 +10,14 @@ async def brodcast_json(payload: dict):
     for ws in list(clients):
         try:
             await ws.send_json(payload)
+            print("Sending json")
         except Exception:
             stale.append(ws)
     for ws in stale:
         clients.discard(ws)
 
 def get_ticktele():
+    print("Getting ticktele")
     return {
         "contains": "ticktele",
         "alt": 100,
@@ -25,6 +27,7 @@ def get_ticktele():
     }
 
 async def get_info():
+    print("Getting info")
     return {
     "contains": "info",
     "activeV": "active vessel",
