@@ -2,7 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
-import krpc
+import tests as krpc
 
 conn = krpc.connect(name="Willson", address="192.168.50.200")
 ship = conn.space_center.active_vessel
