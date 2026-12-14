@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import krpc
 # import tests as krpc
 
@@ -90,6 +91,8 @@ async def lifespan(app: FastAPI):
             pass
 
 app = FastAPI(lifespan=lifespan)
+
+app.mount("/icons", StaticFiles(directory="icons"), name="icons")
 
 @app.get("/")
 async def index():
