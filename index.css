@@ -5,6 +5,11 @@
 #name {
   margin: 3px;
 }
+.icons {
+  max-width: 80px;
+  max-height: 80px;
+  background-color: black;
+}
 body {
   font-family: system-ui, sans-serif;
   background: #050a14;
@@ -58,6 +63,52 @@ body {
 }
 .spacer {
   width: 30px;
+}
+.flight-options {
+  background: #1e293b;
+  padding: 15px;
+  margin-top: 10px;
+  width: 20%;
+  min-height: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(5, 1fr); 
+  grid-template-areas:
+    "name name name"
+    "a b c"
+    "d e f"
+    ". g h"
+    ". i j";
+  gap: 10px;
+  border-radius: 15px;
+}
+
+.sas-stability { grid-area: a; }
+.sas-prograde { grid-area: b; }
+.sas-retrograde { grid-area: c; }
+.sas-maneuver { grid-area: d; }
+.sas-normal { grid-area: e; }
+.sas-antinormal { grid-area: f; }
+.sas-radial { grid-area: g; }
+.sas-antiradial { grid-area: h; }
+.sas-target { grid-area: i; }
+.sas-antitarget { grid-area: j; }
+.sas-options-name { 
+  grid-area: name; 
+  display: flex; 
+  justify-self: center;
+  margin: auto;
+}
+
+.sas-options {
+  padding: 1px;
+  background-color: black;
+  border-radius: 25%;
+  display: block;
+  aspect-ratio: 1/1;
+}
+.sas-options.is-on {
+  display: block;
 }
 .card {
   background: #1e293b;
