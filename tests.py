@@ -95,13 +95,12 @@ class _SpaceCenterMock:
 
 
 class Client:
-    """Klasa mock udająca klienta krpc.connect(...) ze strukturą kompatybilną z oryginalnym kodem."""
 
     def __init__(self, name: str = "Willson", address: str = "192.168.50.200"):
         self.name = name
         self.address = address
         self._start_time = time.monotonic()
-        self._active_vessel_name = "Kerbal X (Mock)"
+        self._active_vessel_name = "MOCK (test only!)"
         self._vessels_names = ["Kerbal X (Mock)", "Mun Lander", "Satellite Alpha"]
         self.space_center = _SpaceCenterMock(self)
 
@@ -144,5 +143,4 @@ class Client:
 
 
 def connect(name: str = "Willson", address: str = "192.168.50.200") -> Client:
-    """Zamiennik krpc.connect(...) zwracający obiekt kompatybilny z krpc.Client."""
     return Client(name=name, address=address)
