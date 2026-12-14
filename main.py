@@ -55,10 +55,10 @@ async def get_info():
     "vessels": [v.name for v in conn.space_center.vessels]
     }
 async def handle_sas (args):
-    ship.control.sas(args[0])
+    ship.control.sas = args[0]
 
 async def handle_rcs (args):
-    ship.control.rcs(args[0])
+    ship.control.rcs = args[0]
 
 async def handle_getInfo(ws):
     info = await get_info()
@@ -109,21 +109,14 @@ async def ws_endpoint(ws: WebSocket):
     clients.add(ws)
     try:
         while True:
-            try:
                 data = await ws.receive_json()
                 contains = data.get("contains")
 
                 if contains == "event":
                     handler = handlers.get(data.get("event"))
                     if handler:
-                        handler(data.get("args"))
-                    else:
-                        raise ValueError
+                        await handler(data.get("args"))
                 elif contains == "getInfo":
                     await handle_getInfo(ws)
-                else:
-                    raise ValueError
-            except Exception as err:
-                print(f"Error >> {err}")
     except WebSocketDisconnect:
         clients.discard(ws)
