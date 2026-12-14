@@ -2,8 +2,8 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
-# import krpc
-import tests as krpc
+import krpc
+# import tests as krpc
 
 conn = krpc.connect(name="Willson", address="192.168.50.200")
 ship = conn.space_center.active_vessel
@@ -55,18 +55,11 @@ async def get_info():
     "activeV": ship.name,
     "vessels": [v.name for v in conn.space_center.vessels]
     }
+async def handle_sas (args):
+    ship.control.sas(args[0])
 
-async def handle_event(ws, data):
-    event_type = data.get("event")
-    args = data.get("args")
-    if event_type == "sas":
-        ship.control.sas(args[0])
-    elif event_type == "rcs":
-        ship.control.rcs(args[0])
-    elif event_type == "eng":
-        pass
-    elif event_type == "stage":
-        pass
+async def handle_rcs (args):
+    ship.control.rcs(args[0])
 
 async def handle_getInfo(ws):
     info = await get_info()
@@ -79,6 +72,11 @@ async def brodcast_loop():
             await brodcast_json(telemetry)
 
         await asyncio.sleep(0.8)
+
+handlers = {
+    "sas": handle_sas,
+    "rcs": handle_rcs
+}
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -112,15 +110,21 @@ async def ws_endpoint(ws: WebSocket):
     clients.add(ws)
     try:
         while True:
-            data = await ws.receive_json()
-            contains = data.get("contains")
+            try:
+                data = await ws.receive_json()
+                contains = data.get("contains")
 
-            if contains == "event":
-                await handle_event(ws, data)
-            elif contains == "getInfo":
-                await handle_getInfo(ws)
-            else:
-                print("Unnknown type")
-                print(data)
+                if contains == "event":
+                    handler = handlers.get(data.get("event"))
+                    if handler:
+                        handler(data.get("args"))
+                    else:
+                        raise ValueError
+                elif contains == "getInfo":
+                    await handle_getInfo(ws)
+                else:
+                    raise ValueError
+            except Exception as err:
+                print(f"Error >> {err}")
     except WebSocketDisconnect:
         clients.discard(ws)
