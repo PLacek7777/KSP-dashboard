@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
+# import krpc
 import tests as krpc
 
 conn = krpc.connect(name="Willson", address="192.168.50.200")
@@ -56,7 +57,16 @@ async def get_info():
     }
 
 async def handle_event(ws, data):
-    print(data)
+    event_type = data.get("event")
+    args = data.get("args")
+    if event_type == "sas":
+        ship.control.sas(args[0])
+    elif event_type == "rcs":
+        ship.control.rcs(args[0])
+    elif event_type == "eng":
+        pass
+    elif event_type == "stage":
+        pass
 
 async def handle_getInfo(ws):
     info = await get_info()

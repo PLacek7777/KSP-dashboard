@@ -48,6 +48,10 @@ const handlers = {
 
   info (msg) {
     shipName.textContent = msg.activeV
+  },
+
+  alert (msg) {
+    btnOn(topmenu4);
   }
 }
 
@@ -58,26 +62,29 @@ function btnOff (btn) {
   btn.classList.remove("is-on");
 }
 
-topmenu1.addEventListener('click', () => {
-  topmenu1.classList.toggle('is-on');
-  sendEvent("sas", ["true"]);
+topmenu1.addEventListener("click", () => {
+  const isOn = topmenu1.classList.toggle("is-on");
+  sendEvent("sas", [isOn]);
+});
 
-})
 topmenu2.addEventListener('click', () => {
-  topmenu2.classList.toggle('is-on');
-  sendEvent("rcs", ["true"]);
+  const isOn = topmenu2.classList.toggle("is-on");
+  sendEvent("rcs", [isOn]);
 
-})
+});
+
 topmenu3.addEventListener('click', () => {
-  topmenu3.classList.toggle('is-on');
+  const isOn = topmenu3.classList.toggle("is-on");
   btnOn(topmenu4);
+  sendEvent("eng", [isOn]);
 
-})
+});
+
 topmenu4.addEventListener('click', () => {
   if (!topmenu4.classList.contains("is-on")) return;
   topmenu4.classList.toggle('is-on');
 
-})
+});
 
 telemetry.onmessage = (event) => {
   let msg;
