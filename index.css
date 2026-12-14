@@ -83,17 +83,17 @@ body {
   border-radius: 15px;
 }
 
-.sas-stability { grid-area: a; }
-.sas-prograde { grid-area: b; }
-.sas-retrograde { grid-area: c; }
-.sas-maneuver { grid-area: d; }
-.sas-normal { grid-area: e; }
-.sas-antinormal { grid-area: f; }
-.sas-radial { grid-area: g; }
-.sas-antiradial { grid-area: h; }
-.sas-target { grid-area: i; }
-.sas-antitarget { grid-area: j; }
-.sas-options-name { 
+#sas-stability { grid-area: a; }
+#sas-prograde { grid-area: b; }
+#sas-retrograde { grid-area: c; }
+#sas-maneuver { grid-area: d; }
+#sas-normal { grid-area: e; }
+#sas-antinormal { grid-area: f; }
+#sas-radial { grid-area: g; }
+#sas-antiradial { grid-area: h; }
+#sas-target { grid-area: i; }
+#sas-antitarget { grid-area: j; }
+#sas-options-name { 
   grid-area: name; 
   display: flex; 
   justify-self: center;
@@ -104,11 +104,11 @@ body {
   padding: 1px;
   background-color: black;
   border-radius: 25%;
-  display: block;
+  visibility: hidden;
   aspect-ratio: 1/1;
 }
 .sas-options.is-on {
-  display: block;
+  visibility: visible;
 }
 .card {
   background: #1e293b;

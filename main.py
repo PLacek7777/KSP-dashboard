@@ -53,7 +53,8 @@ async def get_info():
     return {
     "contains": "info",
     "activeV": ship.name,
-    "vessels": [v.name for v in conn.space_center.vessels]
+    "vessels": [v.name for v in conn.space_center.vessels],
+    "sasModes": [mode.name for mode in ship.control.available_sas_modes]
     }
 async def handle_sas (args):
     ship.control.sas = args[0]
