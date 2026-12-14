@@ -14,9 +14,8 @@ flight = ship.flight(frame)
 
 clients: set[WebSocket] = set()
 
-def is_in_orbit(conn: krpc.Client) -> bool:
-  vessel = conn.space_center.active_vessel
-  return vessel.situation == conn.space_center.VesselSituation.orbiting
+def is_in_orbit() -> bool:
+    return ship.situation == conn.space_center.VesselSituation.orbiting
 
 async def brodcast_json(payload: dict):
     stale = []
@@ -31,7 +30,7 @@ async def brodcast_json(payload: dict):
 def get_ticktele():
     alt = round(flight.surface_altitude)
     ias = round(ship.orbit.speed)
-    if not is_in_orbit(conn): ias = round(flight.true_air_speed)
+    if not is_in_orbit(): ias = round(flight.true_air_speed)
     vs = round(flight.vertical_speed)
     q = round(flight.dynamic_pressure/1000)
     ap = round(ship.orbit.apoapsis_altitude/1000)
