@@ -55,22 +55,26 @@ async def get_info():
     "activeV": ship.name,
     "vessels": [v.name for v in conn.space_center.vessels]
     }
-
-async def handle_event(ws, data):
-    event_type = data.get("event")
+async def handle_sas(data):
     args = data.get("args")
-    if event_type == "sas":
-        ship.control.sas(args[0])
-    elif event_type == "rcs":
-        ship.control.rcs(args[0])
-    elif event_type == "eng":
-        pass
-    elif event_type == "stage":
-        pass
+    ship.control.sas(args[0])
+
+async def handle_rcs(data):
+    args = data.get("args")
+    ship.control.rcs(args[0])
+
+async def handle_stage(data):
+    ship.control.activate_next_stage()
 
 async def handle_getInfo(ws):
     info = await get_info()
     await ws.send_json(info)
+
+event_handlers = {
+    "sas": handle_sas,
+    "rcs": handle_rcs,
+    "stage": handle_stage
+}
 
 async def brodcast_loop():
     while True:
@@ -116,7 +120,9 @@ async def ws_endpoint(ws: WebSocket):
             contains = data.get("contains")
 
             if contains == "event":
-                await handle_event(ws, data)
+                handler = event_handlers.get(data.get("event"))
+                if handler:
+                    await handler(data)
             elif contains == "getInfo":
                 await handle_getInfo(ws)
             else:
