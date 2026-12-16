@@ -3,8 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-import krpc
-# import tests as krpc
+# import krpc
+import tests as krpc
 
 conn = krpc.connect(name="Willson", address="192.168.50.200")
 ship = conn.space_center.active_vessel
@@ -54,13 +54,16 @@ async def get_info():
     "contains": "info",
     "activeV": ship.name,
     "vessels": [v.name for v in conn.space_center.vessels],
-    "sasModes": [mode.name for mode in ship.control.available_sas_modes]
+    #"sasModes": [mode.name for mode in ship.control.available_sas_modes]
     }
 async def handle_sas (args):
     ship.control.sas = args[0]
 
 async def handle_rcs (args):
     ship.control.rcs = args[0]
+
+async def handle_stage (args):
+    ship.control.activate_next_stage()
 
 async def handle_getInfo(ws):
     info = await get_info()

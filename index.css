@@ -1,6 +1,19 @@
+:root {
+  --bg: black;
+  --card: #9a9a9a;
+  --off: #ffffff97;
+  --on: #faf252;
+  --btn: #605b5b;
+  --warn: #ff2b2b;
+}
+
 @keyframes blink-red {
-  0% {background: #a92a2acd;}
-  100% {background: #5e7fc1;}
+  0% {background: var(--warn);}
+  100% {}
+}
+@keyframes blink-yellow {
+  0% {background: var(--on);}
+  100% {}
 }
 #name {
   margin: 3px;
@@ -12,12 +25,12 @@
 }
 body {
   font-family: system-ui, sans-serif;
-  background: #050a14;
+  background: var(--bg);
   color: #f8fafc;
   padding: 2rem;
 }
 .top {
-  background: #1e293b;
+  background: var(--card);
   max-height: 50px;
   width: 100%;
   display: flex;
@@ -27,7 +40,8 @@ body {
 }
 .menu-button {
   margin: 3px;
-  background: #5e7fc1;
+  color: var(--off);
+  background: var(--btn);
   font-size: 20px;
   border-radius: 4px;
   width: 70px;
@@ -35,44 +49,38 @@ body {
   border-color: #1f1339;
 }
 .menu-button:hover {
-  background: #5e7fc182;
+  background: color-mix(in srgb, var(--btn) 80%, #000000 20%);
 }
 .menu-button.is-on {
-  background: #be9d54cd;
+  color: var(--on);
 }
 #top4 {
   margin-left: auto;
 }
 #top4.is-on {
+  background: var(--btn);
+  color: black;
   animation: blink-red 600ms infinite;
 }
 .menu-item {
+  display: flex;
   margin: 3px;
-  background: #5e7fc1;
+  background: var(--btn);
   font-size: 20px;
   border-radius: 4px;
   width: 70px;
   height: 40px;
-  text-align: center;
-  vertical-align: middle;
+  justify-content: center;
+  align-items: center;
 }
-.menu-item span {
-  display: inline-block;
-  vertical-align: middle;
-  line-height: auto;
-}
+
 .spacer {
   width: 30px;
 }
 .flight-options {
-  background: #1e293b;
-  padding: 15px;
-  margin-top: 10px;
-  width: 20%;
-  min-height: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(5, 1fr); 
+  grid-template-columns: repeat(3, auto);
+  grid-template-rows: repeat(5, auto); 
   grid-template-areas:
     "name name name"
     "a b c"
@@ -80,7 +88,6 @@ body {
     ". g h"
     ". i j";
   gap: 10px;
-  border-radius: 15px;
 }
 
 #sas-stability { grid-area: a; }
@@ -101,6 +108,8 @@ body {
 }
 
 .sas-options {
+  width: 89px;
+  height: 89px;
   padding: 1px;
   background-color: black;
   border-radius: 25%;
@@ -111,16 +120,12 @@ body {
   visibility: visible;
 }
 .card {
-  background: #1e293b;
-  padding: 1.25rem 1.5rem;
-  border-radius: 8px;
-  max-width: 260px;
+  background: var(--card);
+  padding: 15px;
   margin-top: 10px;
-}
-.label {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  text-transform: uppercase;
+  width: fit-content;
+  min-height: auto;
+  border-radius: 15px;
 }
 .value {
   font-size: 2rem;
