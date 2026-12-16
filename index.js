@@ -14,6 +14,22 @@ const qM = document.getElementById("q");
 const apM = document.getElementById("ap");
 const peM = document.getElementById("pe");
 
+const sasControls = {
+  stability_assist: document.getElementById("sas-stability"),
+  maneuver: document.getElementById("sas-maneuver"),
+  prograde: document.getElementById("sas-prograde"),
+  retrograde: document.getElementById("sas-retrograde"),
+  normal: document.getElementById("sas-normal"),
+  anti_normal: document.getElementById("sas-antinormal"),
+  radial: document.getElementById("sas-radial"),
+  anti_radial: document.getElementById("sas-antiradial"),
+  target: document.getElementById("sas-target"),
+  anti_target: document.getElementById("sas-antitarget"),
+};
+
+
+let sasModes
+
 function sendEvent(name, args = []) {
   telemetry.send(JSON.stringify({
     "contains": "event",
@@ -47,8 +63,16 @@ const handlers = {
   },
 
   info (msg) {
-    shipName.textContent = msg.activeV
-  },
+    shipName.textContent = msg.activeV;
+    sasModes = msg.sasModes;
+    for (const [modeName, btn] of Object.entries(sasControls)) {
+    if (sasModes.includes(modeName)) {
+      btnOn(btn);
+    } else {
+      btnOff(btn);
+    }
+  }
+},
 
   alert (msg) {
     btnOn(topmenu4);

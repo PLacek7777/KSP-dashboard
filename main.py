@@ -2,8 +2,9 @@ import asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
-# import krpc
-import tests as krpc
+from fastapi.staticfiles import StaticFiles
+import krpc
+# import tests as krpc
 
 conn = krpc.connect(name="Willson", address="192.168.50.200")
 ship = conn.space_center.active_vessel
@@ -14,9 +15,8 @@ flight = ship.flight(frame)
 
 clients: set[WebSocket] = set()
 
-def is_in_orbit(conn: krpc.Client) -> bool:
-  vessel = conn.space_center.active_vessel
-  return vessel.situation == conn.space_center.VesselSituation.orbiting
+def is_in_orbit() -> bool:
+    return ship.situation == conn.space_center.VesselSituation.orbiting
 
 async def brodcast_json(payload: dict):
     stale = []
@@ -31,7 +31,7 @@ async def brodcast_json(payload: dict):
 def get_ticktele():
     alt = round(flight.surface_altitude)
     ias = round(ship.orbit.speed)
-    if not is_in_orbit(conn): ias = round(flight.true_air_speed)
+    if not is_in_orbit(): ias = round(flight.true_air_speed)
     vs = round(flight.vertical_speed)
     q = round(flight.dynamic_pressure/1000)
     ap = round(ship.orbit.apoapsis_altitude/1000)
@@ -53,18 +53,14 @@ async def get_info():
     return {
     "contains": "info",
     "activeV": ship.name,
-    "vessels": [v.name for v in conn.space_center.vessels]
+    "vessels": [v.name for v in conn.space_center.vessels],
+    "sasModes": [mode.name for mode in ship.control.available_sas_modes]
     }
-async def handle_sas(data):
-    args = data.get("args")
-    ship.control.sas(args[0])
+async def handle_sas (args):
+    ship.control.sas = args[0]
 
-async def handle_rcs(data):
-    args = data.get("args")
-    ship.control.rcs(args[0])
-
-async def handle_stage(data):
-    ship.control.activate_next_stage()
+async def handle_rcs (args):
+    ship.control.rcs = args[0]
 
 async def handle_getInfo(ws):
     info = await get_info()
@@ -84,6 +80,11 @@ async def brodcast_loop():
 
         await asyncio.sleep(0.8)
 
+handlers = {
+    "sas": handle_sas,
+    "rcs": handle_rcs
+}
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     task = asyncio.create_task(brodcast_loop())
@@ -97,6 +98,8 @@ async def lifespan(app: FastAPI):
             pass
 
 app = FastAPI(lifespan=lifespan)
+
+app.mount("/icons", StaticFiles(directory="icons"), name="icons")
 
 @app.get("/")
 async def index():
@@ -116,17 +119,14 @@ async def ws_endpoint(ws: WebSocket):
     clients.add(ws)
     try:
         while True:
-            data = await ws.receive_json()
-            contains = data.get("contains")
+                data = await ws.receive_json()
+                contains = data.get("contains")
 
-            if contains == "event":
-                handler = event_handlers.get(data.get("event"))
-                if handler:
-                    await handler(data)
-            elif contains == "getInfo":
-                await handle_getInfo(ws)
-            else:
-                print("Unnknown type")
-                print(data)
+                if contains == "event":
+                    handler = handlers.get(data.get("event"))
+                    if handler:
+                        await handler(data.get("args"))
+                elif contains == "getInfo":
+                    await handle_getInfo(ws)
     except WebSocketDisconnect:
         clients.discard(ws)
